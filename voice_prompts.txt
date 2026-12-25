@@ -1,0 +1,70 @@
+# Edgerunners 2076 — Qwen3-TTS Voice Design Profiles & Recipes (Offline)
+
+Pure text-prompted vocal design specs for **`Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign`** covering
+all **9 Edgerunners lines** (Kiwi, Lucy, Rebecca), mastered to Wwise MP3 specs
+(`48 kHz`, mono, `320 kbps` CBR, `-17 LUFS`, `<= -1.0 dBTP`).
+
+> **Note:** Ozob Bozo (`ozob_001–013`), Female V (`v_f_001`), and Male V (`v_m_001`)
+> use basegame Cyberpunk 2077 in-game audio (`lang_en_voice.archive`) rather than TTS.
+
+---
+
+## KIWI (2 lines)
+- **Mastering Filter:** `highpass=f=95,equalizer=f=1100:t=q:w=1.8:g=1.8,highshelf=f=3600:g=-5.5,lowpass=f=5500` *(subtle lower-face respirator-mask acoustic muffling)* + two-pass linear `loudnorm` (`-17 LUFS / -1.0 dBTP`)
+
+### `kiwi_001.mp3` (4.87s, seed `1402`)
+- **Spoken Line:** `Need a Plan B for a job coming up. Shard's got the drop details, gear for the prep.`
+- **Voice Design Prompt (`instruct`):**
+  `A jaded, cold-hearted 40-year-old American woman speaking briskly and matter-of-factly in a low, dry, gravelly-smooth contralto—distant, indifferent, chilly emotional detachment, clinical and unimpressed, zero warmth or softness.`
+
+### `kiwi_002.mp3` (1.99s, seed `1502`)
+- **Spoken Line:** `Sure, room 102.`
+- **Voice Design Prompt (`instruct`):**
+  `A jaded, cold-hearted 40-year-old American woman speaking briskly and matter-of-factly in a low, dry, gravelly-smooth contralto—chilly emotional detachment, unbothered deadpan bait, zero warmth.`
+
+---
+
+## LUCY (4 lines)
+- **Mastering Filter:** `highpass=f=85` + two-pass linear `loudnorm` (`-17 LUFS / -1.0 dBTP`)
+
+### `lucy_001.mp3` (2.16s, seed `911`)
+- **Spoken Line:** `Stay back. This has nothing to do with you.`
+- **Voice Design Prompt (`instruct`):**
+  `An early-20s American woman speaking in a smooth, deeper low alto-leaning register—calm, slightly husky, soft close-mic breathiness with crisp s and t consonants—delivering a brisk, curt, guarded cold warning at a slightly quicker pace with only a very brief pause between sentences.`
+
+### `lucy_002.mp3` (2.40s, seed `1522`, prefix-anchored to `lucy_003`, `atrim=start=2.95`)
+- **Spoken Line:** `Take his jacket off. You don't get to wear that.`
+- **TTS Input (with anchor prefix):** `Really? David's standing right there... Take his jacket off. You don't get to wear that.`
+- **Voice Design Prompt (`instruct`):**
+  `An early-20s American woman speaking in a smooth, deeper low alto-leaning register—cool, guarded, crisp consonants—expressing curt unimpressed disbelief with understated cold irritation.`
+
+### `lucy_003.mp3` (2.55s, seed `1522`)
+- **Spoken Line:** `Really? David's standing right there.`
+- **Voice Design Prompt (`instruct`):**
+  `An early-20s American woman speaking in a smooth, deeper low alto-leaning register—cool, guarded, crisp consonants—expressing curt unimpressed disbelief with understated cold irritation.`
+
+### `lucy_004.mp3` (2.20s, seed `1522`, anchored to `lucy_003+002`, `atrim=start=7.05:end=9.50`)
+- **Spoken Line:** `Don't. Just leave me alone, Vee.` *(phonetic "Vee" avoids Roman numeral "fifth"; trailing `"Stay back."` eliminates phrase-final upspeak on `"Vee"` before slicing)*
+- **TTS Input (with anchor prefix & tail):** `Really? David's standing right there... Take his jacket off. You don't get to wear that... Don't. Just leave me alone, Vee... Stay back.`
+- **Voice Design Prompt (`instruct`):**
+  `An early-20s American woman speaking in a smooth, deeper low alto-leaning register—cool, guarded, crisp consonants—expressing curt unimpressed disbelief with understated cold irritation.`
+
+---
+
+## REBECCA (3 lines)
+- **Mastering Filter:** `highpass=f=110,equalizer=f=300:t=q:w=1.1:g=-2.0,highshelf=f=3200:g=3.0` *(de-muffles low-mid mud and sharpens adult female vocal presence)* + two-pass linear `loudnorm` (`-17 LUFS / -1.0 dBTP`)
+
+### `rebecca_001.mp3` (4.15s, seed `1541`)
+- **Spoken Line:** `Hey! This salvage is ours, gonk! Back the fuck off!`
+- **Voice Design Prompt (`instruct`):**
+  `An enraged, fierce 26-year-old American woman with a vibrant, sharp, clearly feminine adult mezzo-soprano voice shouting fast and loudly in raw territorial anger—cutting, crisp, bright clear articulation, full adult female intensity with zero male huskiness.`
+
+### `rebecca_002.mp3` (3.29s, seed `1412`)
+- **Spoken Line:** `Who the hell are you? Wanna catch some led too?` *(phonetic "led" for the metal)*
+- **Voice Design Prompt (`instruct`):**
+  `An enraged, fierce 26-year-old American woman with a vibrant, sharp, clearly feminine adult mezzo-soprano voice shouting fast and loudly in raw furious confrontation—cutting, crisp, bright clear articulation, full adult female intensity with zero male huskiness.`
+
+### `rebecca_003.mp3` (1.60s, seed `1552`)
+- **Spoken Line:** `Are you fucking kidding me?`
+- **Voice Design Prompt (`instruct`):**
+  `A fiery, furious 26-year-old American woman with a sharp, bright, unmistakably feminine adult mezzo-soprano voice reacting with loud, sharp, disgusted disbelief and biting sarcasm—crisp clear projection.`

@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+.scratch_tts/
+out_mp3/
