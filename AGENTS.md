@@ -20,8 +20,8 @@ Before generating, tuning, or editing any TTS voice lines in this workspace, **a
 - **Portable vgmstream:** `.\tools\vgmstream\vgmstream-cli.exe`
 - **No global installs:** Keep all tools, caches, and virtualenvs inside this workspace; delete `.\scratch\` after auditioning.
 
-## Multi-Agent Host Timeshare (`cp_lock.ps1`)
-- **GPU TTS generation:** Wrap `generate_tts.py` runs with `..\cb2078\tools\cp_lock.ps1 run -LockProfile tts_gpu_gen -Worktree "." -AcquireTimeoutSeconds 600 -MaxRunSeconds 900` so GPU/VRAM usage coordinates cleanly across all sibling CP2077 workspaces (`cb2076`, `cb2078`, `cb2079`, `2076-chars`, `2076-voices`).
+## Multi-Agent Host Timeshare (`..\cp-devkit\tools\cp_lock.ps1`)
+- **GPU TTS generation:** Wrap `generate_tts.py` runs with `..\cp-devkit\tools\cp_lock.ps1 run -LockProfile tts_gpu_gen -Worktree "." -AcquireTimeoutSeconds 600 -MaxRunSeconds 900` so GPU/VRAM usage coordinates cleanly across all sibling CP2077 workspaces (`cb2076`, `cb2078`, `cb2079`, `2076-chars`, `2076-voices`; see `../cp-devkit/docs/TIMESHARE_ARCHITECTURE.md`).
 - Respect `HUMAN_PAUSE` (exit `20`) and Option 1 direct-launch unmanaged `Cyberpunk2077.exe` + 30s post-exit human cooldown (`human_activity.json`, exit `21`).
 
 ## Packing & Delivery
