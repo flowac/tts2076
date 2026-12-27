@@ -1,4 +1,26 @@
+# Local virtual environments, model caches, and portable tools
+.venv/
+.venv-qwen/
+models/
+refs/
+tools/
+
+# Python / scratch / generated audio outputs
 __pycache__/
 *.pyc
 .scratch_tts/
+scratch/
 out_mp3/
+
+# Secrets and environment files
+.env*
+*.pem
+*.key
+*.secret
+
+# Legacy cloud / non-VoiceDesign scripts (local only, never committed)
+generate_chatterbox.py
+generate_gemini38.ps1
+generate_prompt_only.ps1
+generate_qwen3.py
+generate_voices.ps1
