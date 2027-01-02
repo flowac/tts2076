@@ -29,3 +29,7 @@ Before generating, tuning, or editing any TTS voice lines in this workspace, **a
   ```powershell
   powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\build_voice_pack.ps1 -VoiceDir french-vanilla -PackName FrenchVanilla -SubtitleMode FrenchVanilla -OutArchiveDir archive\pc\mod
   ```
+
+## Runtime Coexistence & Pre-Commit Hygiene
+- **Antigravity vs Kimi Coexistence:** See `../cp-devkit/AGENTS.md` and `../cp-devkit/.kimi/README.md`. Antigravity uses `~/.gemini/config` + `../cp-devkit/{skills,agents,rules}`; Kimi Code uses `~/.kimi-code` + `../cp-devkit/.kimi`. Use only the paths belonging to your current runtime and never modify the other runtime's config. In Kimi `/skill:pi` runs, each fresh `pi-author` self-tests atomic probes and self-checks contact sheets first via `Read`, while `pi-verify` runs the final sign-off gate.
+- **Pre-Commit Hygiene Gate:** Run `powershell.exe -NoProfile -ExecutionPolicy Bypass -File ..\cp-devkit\tools\check_repo_hygiene.ps1 -RepoRoot .` before committing or pushing (also enforced automatically on staged commits by the managed `.git/hooks/pre-commit` hook).

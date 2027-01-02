@@ -24,3 +24,12 @@ generate_gemini38.ps1
 generate_prompt_only.ps1
 generate_qwen3.py
 generate_voices.ps1
+
+# Parallel agent/Kimi runtime scratch & stray saves
+.claude/
+.gemini/
+.cursor/
+.kimi/
+.kimi-code/
+*.sav
+b2_save_slot.txt
